@@ -1,0 +1,224 @@
+% cheat_sheet.tex
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{amsmath,amssymb,siunitx,graphicx}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+  {\LARGE \textbf{NE125 — Materials Science \& Engineering \\ Exam Cheat Sheet}}\\
+  {\small Compact formulas, definitions, and high‑yield notes (Lectures 1--9).}
+\end{center}
+\vspace{4pt}
+
+\section*{Notation quick reference}
+\begin{tabular}{@{}ll@{}}
+\textbf{Symbol} & \textbf{Meaning / typical units} \\
+$a,b,c$ & lattice constants (nm, m) \\
+$R,r$ & ionic/atomic radii (nm) \\
+$\sigma,\tau$ & normal/shear stress (Pa) \\
+$\varepsilon$ & engineering strain (unitless) \\
+$E$ & Young's modulus (Pa) \\
+$G$ & shear modulus (Pa) \\
+$\nu$ & Poisson's ratio (unitless) \\
+$D$ & diffusivity (m$^2$/s) \\
+$k_B,R$ & Boltzmann / gas constant \\
+$\mu,\chi$ & magnetic permeability / susceptibility \\
+$n$ & refractive index \\
+$\lambda$ & wavelength (m) \\
+$E_g$ & band gap (eV) \\
+$\rho$ & density (kg/m$^3$) \\
+$\sigma_{y}$ & yield strength (Pa) \\
+$\sigma_{UTS}$ & ultimate tensile strength (Pa) \\
+\end{tabular}
+
+\hrulefill
+
+\section*{1. Atomic / Bonding (L2)}
+\begin{itemize}[left=0pt]
+  \item \textbf{Ionic vs covalent vs metallic:} electronegativity difference $\Delta X$ large $\rightarrow$ ionic; small $\rightarrow$ covalent/metallic.
+  \item \textbf{Coulomb force:} \(F = k_0 \dfrac{Z_1 q\, Z_2 q}{a^2}\).
+  \item \textbf{Ionic radius sum (bond length):} \(a_0 \approx r_{\text{cation}} + r_{\text{anion}}\).
+  \item \textbf{Arrhenius (thermally activated):} \( \text{rate} = C e^{-Q/(RT)} \) or per atom \( \propto e^{-q/(k_B T)}\).
+\end{itemize}
+
+\section*{2. Crystal structures (L3)}
+\begin{itemize}[left=0pt]
+  \item \textbf{APF (atomic packing factor):} \( \text{APF} = \dfrac{\text{volume of atoms in cell}}{V_{\text{cell}}} \).
+  \item \textbf{sc:} atoms/unit cell = 1, APF = 0.52; \textbf{bcc:} 2 atoms, APF = 0.68; \textbf{fcc/hcp:} 4/2 atoms, APF = 0.74.
+  \item \textbf{Theoretical density:} \( \rho = \dfrac{n A}{N_A V_{\text{cell}}} \).
+  \item \textbf{Bragg:} \( 2d_{hkl}\sin\theta = \lambda \). For cubic \( d_{hkl} = \dfrac{a}{\sqrt{h^2+k^2+l^2}} \).
+\end{itemize}
+
+\section*{3. Defects (L4)}
+\begin{itemize}[left=0pt]
+  \item \textbf{Vacancy concentration:} \( \dfrac{N_v}{N} = e^{-Q_v/(k_B T)} \).
+  \item \textbf{Frenkel / Schottky:} energies add; concentration $\propto e^{-E/(k_B T)}$.
+  \item \textbf{Dislocations:} Burgers vector $\mathbf{b}$; edge vs screw; slip occurs on close‑packed planes/directions.
+  \item \textbf{Grain size:} smaller grains $\rightarrow$ higher strength (Hall–Petch): \( \sigma_y = \sigma_0 + k d^{-1/2} \).
+\end{itemize}
+
+\section*{4. Diffusion (L5)}
+\begin{itemize}[left=0pt]
+  \item \textbf{Fick's 1st law (steady):} \( J = -D \dfrac{\partial c}{\partial x} \).
+  \item \textbf{Fick's 2nd law (non‑steady):} \( \dfrac{\partial c}{\partial t} = D \dfrac{\partial^2 c}{\partial x^2} \).
+  \item \textbf{Semi‑infinite solution (constant surface conc.):}
+  
+
+\[
+    \dfrac{c(x,t)-c_0}{c_s-c_0} = 1 - \operatorname{erf}\!\left(\dfrac{x}{2\sqrt{Dt}}\right).
+  \]
+
+
+  \item \textbf{Diffusivity Arrhenius:} \( D = D_0 e^{-Q/(RT)} \).
+\end{itemize}
+
+\section*{5. Mechanical (L6) — essentials (priority)}
+\textbf{Stress / Strain}
+
+
+\[
+\sigma = \dfrac{F}{A_0}, \qquad \varepsilon = \dfrac{\Delta L}{L_0}.
+\]
+
+
+\textbf{Hooke's law (elastic):} \( \sigma = E \varepsilon \).  
+\textbf{Shear:} \( \tau = G \gamma \), and \( E = 2G(1+\nu) \).
+
+\textbf{Engineering vs true:}
+
+
+\[
+\sigma_{\text{eng}} = \dfrac{P}{A_0},\quad
+\sigma_{\text{true}} = \dfrac{P}{A_{\text{inst}}},\quad
+\varepsilon_{\text{true}} = \ln(1+\varepsilon_{\text{eng}}).
+\]
+
+
+
+\textbf{Yield strength (0.2\% offset):} draw line parallel to elastic slope offset by $\varepsilon=0.002$.
+
+\textbf{Toughness:} area under stress–strain curve (energy/volume).
+
+\textbf{Strain hardening (true stress–strain):}
+
+
+\[
+\sigma_T = K \varepsilon_T^n, \quad \ln\sigma_T = \ln K + n\ln\varepsilon_T.
+\]
+
+
+\(n\) (0–0.5 typical metals), \(K\) strength coefficient.
+
+\textbf{Bending (rectangular):}
+
+
+\[
+\sigma_f = \dfrac{3FL}{2bd^2}.
+\]
+
+
+
+\section*{6. Hardness relations (quick)}
+\begin{itemize}[left=0pt]
+  \item Empirical conversions: \( \sigma_y \approx C \times \text{HB} \) (Brinell), \( \sigma_y \approx 3.3 \times \text{HRC} \) (rough).
+  \item Use tables for conversion; hardness correlates with yield/tensile strength.
+\end{itemize}
+
+\section*{7. Elasticity / small‑strain relations}
+
+
+\[
+E = \dfrac{\sigma}{\varepsilon},\quad G = \dfrac{E}{2(1+\nu)},\quad K_{\text{bulk}} = \dfrac{E}{3(1-2\nu)}.
+\]
+
+
+
+\section*{8. Electrical (L7)}
+
+
+\[
+V = IR,\quad \rho = R \dfrac{A}{\ell},\quad \sigma = \dfrac{1}{\rho}.
+\]
+
+
+\textbf{Carrier conductivity:} \( \sigma = nq\mu \). For semiconductors: \( \sigma = n_e q \mu_e + n_h q \mu_h \).
+
+\textbf{Temperature dependence (metals):} \( \rho(T) = \rho_0[1+\alpha(T-T_0)] \).
+
+\textbf{Dielectrics:} \( C = \varepsilon_r \varepsilon_0 \dfrac{A}{\ell} \), \( \mathbf{D}=\varepsilon \mathbf{E} \).
+
+\section*{9. Magnetic (L8)}
+
+
+\[
+\mathbf{B} = \mu \mathbf{H} = \mu_0(1+\chi)\mathbf{H},\quad M = \chi H.
+\]
+
+
+\textbf{Types:} diamag. (\(\chi<0\)), paramag. (\(\chi>0\) small), ferromag. (large \(\chi\), hysteresis).  
+\textbf{Saturation:} \(M_s\) (A/m), \(B_s=\mu_0 M_s\) (approx if material dominates).
+
+\section*{10. Optical (L9)}
+
+
+\[
+n = \dfrac{c}{v},\quad \sin\theta_1 n_1 = \sin\theta_2 n_2 \quad (\text{Snell}).
+\]
+
+
+\textbf{Photon energy:} \(E = h\nu = \dfrac{hc}{\lambda}\).  
+\textbf{Reflectivity (normal incidence):} \( R = \left(\dfrac{n_2-n_1}{n_2+n_1}\right)^2 \).  
+\textbf{Photoelectric:} \(E_k = h\nu - \phi\) (work function \(\phi\)).
+
+\hrulefill
+
+\section*{Selected worked formulae (fast reference)}
+\begin{multicols}{2}
+\subsection*{Tensile}
+
+
+\[
+E = \dfrac{\sigma}{\varepsilon},\quad \text{ductility } = 100\%\times\varepsilon_f.
+\]
+
+
+\subsection*{True stress/strain}
+
+
+\[
+\sigma_T = \sigma_{\text{eng}}(1+\varepsilon_{\text{eng}}),\quad \varepsilon_T = \ln(1+\varepsilon_{\text{eng}}).
+\]
+
+
+\subsection*{Diffusion}
+
+
+\[
+x_{.5} \sim 2\sqrt{Dt}\quad(\text{order of magnitude}).
+\]
+
+
+\subsection*{Arrhenius}
+
+
+\[
+\ln D = \ln D_0 - \dfrac{Q}{RT}.
+\]
+
+
+\end{multicols}
+
+\vfill
+\begin{center}
+  {\small End of cheat sheet — keep this page handy; for worked examples and derivations see the master summary and solutions files.}
+\end{center}
+\end{document}
